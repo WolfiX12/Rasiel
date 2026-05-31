@@ -1,11 +1,13 @@
 cmake_minimum_required(VERSION 3.28)
-project(untitled1)
+project(Battleship3D)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_executable(untitled1 main.cpp)
+add_executable(Battleship3D main.cpp
+        Rasiel/Rasiel.h
+        Classes/Player.h)
 
-target_link_libraries(untitled1
+target_link_libraries(Battleship3D
         raylib
         GL
         m

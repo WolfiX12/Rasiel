@@ -1,34 +1,29 @@
-#include "raylib.h"
+#include "Rasiel/Rasiel.h"
+#include "Classes/Player.h"
+#include <iostream>
 
-int main() {
-    InitWindow(800, 600, "My first 3D scene");
+using namespace Rasiel;
 
-    Camera3D camera = { 0 };
-    camera.position = { 5.0f, 5.0f, 5.0f };
-    camera.target = { 0.0f, 0.0f, 0.0f };
-    camera.up = { 0.0f, 1.0f, 0.0f };
-    camera.fovy = 45.0f;
-    camera.projection = CAMERA_PERSPECTIVE;
+int main()
+{
+    Rasiel::App app;
+    Rasiel::ClassRegistry::Register("Player", []()
+    {
+        return std::make_shared<Classes::Player>();
+    });
 
-    SetTargetFPS(60);
+    auto scene1 = Rasiel::Explorer::createObject("Folder", app.root, "Scene1");
+    auto playerNode = Rasiel::Explorer::createObject("Player", scene1, "Player");
 
-    while (!WindowShouldClose()) {
-        BeginDrawing();
-        ClearBackground(RAYWHITE);
+    auto found = Explorer::FindByPath(app, "Scene1/Player");
 
-        BeginMode3D(camera);
+    auto player = found->getComponent<Classes::Player>();
 
-        DrawCube({ 0.0f, 0.0f, 0.0f }, 2.0f, 2.0f, 2.0f, RED);
-        DrawCubeWires({ 0.0f, 0.0f, 0.0f }, 2.0f, 2.0f, 2.0f, MAROON);
-        DrawGrid(10, 1.0f);
+    player->damage(20);
 
-        EndMode3D();
+    Rasiel::debug(app.root);
 
-        DrawText("Hello 3D!", 10, 10, 20, DARKGRAY);
+    player->damage(20);
 
-        EndDrawing();
-    }
-
-    CloseWindow();
     return 0;
 }

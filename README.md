@@ -1,6 +1,6 @@
 # Rasiel
 
-I made this as a test project to get better at C++. It isn't meant for public use.
+I made this as a test project to get better at C++. It isnt meant for public use.
 
 The idea was to bring the Explorer from Roblox Studio over to C++, in a substantially simple form , so its easier for me to work with the objects I create and their data . The independent code is in `Rasiel/Rasiel.h`
 
